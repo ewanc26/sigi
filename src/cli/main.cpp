@@ -14,6 +14,8 @@
 #include <string>
 #include <system_error>
 #include <utility>
+#include <ctime>
+#include "support_notice.hpp"
 #include <vector>
 #include <sys/wait.h>
 #include <unistd.h>
@@ -119,6 +121,7 @@ int main(int argc, char **argv) {
         return 1;
     }
 
+    sigi::support::maybeShowSupportHint(std::cerr, isatty(STDOUT_FILENO) && isatty(STDERR_FILENO), sigi::support::defaultStatePath(), static_cast<long long>(std::time(nullptr)));
     std::ifstream in(input);
     if (!in) {
         std::cerr << "sigic: cannot read source file: " << input << "\n";

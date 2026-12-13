@@ -24,6 +24,7 @@ find_package(Python3 REQUIRED COMPONENTS Interpreter)
 enable_testing()
 
 add_executable(sigic
+    src/support_notice.cpp
     src/lexer/lexer.cpp
     src/parser/parser.cpp
     src/sema/sema.cpp
@@ -33,6 +34,8 @@ add_executable(sigic
 target_include_directories(sigic PRIVATE src)
 
 add_executable(unit_tests
+    tests/unit/test_support_notice.cpp
+    src/support_notice.cpp
     tests/unit/test_lexer.cpp
     tests/unit/test_parser.cpp
     tests/unit/test_sema.cpp
