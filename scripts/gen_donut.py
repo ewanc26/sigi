@@ -14,7 +14,6 @@ import pathlib
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 
-# Geometry
 R, TUBE = 3.0, 1.25
 RING, TUBE_N = 16, 10
 SCALE, OY_BASE = 28.0, 130.0

@@ -1,4 +1,4 @@
-/* ── sigi C Runtime Prelude ───────────────────────────────────────
+/* sigi C Runtime Prelude.
  *
  * Stack-based runtime for compiled sigi programs.  Included verbatim
  * at the top of every generated C file.
@@ -20,7 +20,7 @@
 #define STACK_SIZE 1000
 #define MAX_ARRAYS 10
 
-/* ── Typed Values ──────────────────────────────────────────────────
+/*
  * Each stack slot and variable carries a numeric type.  Untyped numbers
  * (`!5`, `!2.5`) are SG_F64.  Integers are stored sign-extended in `s`
  * (signed types) or zero-extended in `u` (unsigned types).  SG_F64 and
@@ -293,8 +293,6 @@ static sv vars[100];
 static sv *arrays[MAX_ARRAYS];
 static int array_sizes[MAX_ARRAYS];
 
-/* ── Array Helpers ─────────────────────────────────────────────── */
-
 static void arr_init(int id, int size) {
     if (id < 0 || id >= MAX_ARRAYS) { fprintf(stderr, "Array ID out of range\n"); exit(1); }
     arrays[id] = (sv *)calloc(size, sizeof(sv));
@@ -312,14 +310,10 @@ static sv *arr_slot(int id, int index) {
     return &arrays[id][index];
 }
 
-/* ── Integer Helpers ───────────────────────────────────────────── */
-
 static int shift_count(double n) {
     if (n < 0.0 || n > 63.0) { fprintf(stderr, "Shift count out of range\n"); exit(1); }
     return (int)n;
 }
-
-/* ── Stack Operations ──────────────────────────────────────────── */
 
 static void pushv(sv x) {
     if (sp >= STACK_SIZE) { fprintf(stderr, "Stack overflow\n"); exit(1); }
@@ -344,7 +338,7 @@ static double pop(void) {
     return sg_to_double(popv());
 }
 
-/* ── Pointers ──────────────────────────────────────────────────────
+/*
  * A pointer is an SG_PTR value.  It addresses a variable cell (an sv, from
  * `j.name` or `j<n>`), one scalar member of a struct (typed memory), or a
  * whole struct object.  `j` takes an address, `y` loads through one, `:`
